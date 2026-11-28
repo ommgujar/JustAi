@@ -1,0 +1,288 @@
+.chatWindow {
+    background-color: #212121;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+/* navbar */
+
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar > span {
+    margin: 1rem 2rem;
+}
+
+.navRight {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.8rem 2rem;
+}
+
+.chatActions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navActionBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ececec;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin: 0;
+}
+
+.navActionBtn:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.exportWrapper {
+    position: relative;
+}
+
+.exportMenu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 165px;
+    background-color: #323232;
+    padding: 0.3rem 0.5rem;
+    border-radius: 8px;
+    text-align: left;
+    z-index: 1000;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.userIconDiv {
+    margin: 0;
+}
+
+.userIcon {
+    background-color: #339cff;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* share modal */
+.shareModalBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.shareModal {
+    width: 90%;
+    max-width: 440px;
+    background: #171717;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+    text-align: left;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+.shareModalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.shareModalHeader h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.shareModalHeader i {
+    cursor: pointer;
+    color: #aaa;
+}
+
+.shareModalHint {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    color: #a0a0a0;
+}
+
+.shareUrlRow {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.shareUrlRow input {
+    flex: 1;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #262626;
+    box-shadow: none;
+}
+
+.shareUrlRow button {
+    padding: 0.6rem 1rem;
+    margin: 0;
+    border-radius: 8px;
+    border: none;
+    background: #339cff;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.shareModalFooter {
+    margin-top: 0.9rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.revokeBtn {
+    margin: 0;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    background: rgba(248, 113, 113, 0.1);
+    color: #fca5a5;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* chat input */
+.chatInput {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.inputBox {
+    width: 100%;
+    position: relative;
+    max-width: 700px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    font-size: 0.8rem;
+    border-radius: 14px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0 54px 55px,
+                rgba(0, 0, 0, 0.05) 0 -12px 30px,
+                rgba(0, 0, 0, 0.05) 0 4px 6px,
+                rgba(0, 0, 0, 0.05) 0 12px 3px,
+                rgba(0, 0, 0, 0.05) 0 -3px 5px;
+}
+
+input:focus {
+    outline: none;
+}
+
+#submit {
+    cursor: pointer;
+    height: 35px;
+    width: 35px;
+    font-size: 20px;
+    position: absolute;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#submit i:hover {
+    color: #fff;
+}
+
+.info {
+    font-size: 0.8rem;
+    padding: 0.5rem;
+    color: #b4b4b4;
+}
+
+/* dropdown css */
+
+.dropDown {
+    position: absolute;
+    top: 4rem;
+    right: 2rem;
+    width: 170px;
+
+    background-color: #323232;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    text-align: left;
+    z-index: 1000;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropDownItem {
+    font-size: 0.9rem;
+    margin: 0.3rem 0rem;
+    padding: 0.5rem 0.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dropDownItem:hover {
+    background-color: rgba(180, 180, 180, 0.1);
+    border-radius: 6px;
+}
+
+/* Stop button styling */
+.stopBtn {
+  margin-left: 8px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: #ff4d4f;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+@media print {
+    .navbar, .chatInput, .dropDown, .shareModalBackdrop {
+        display: none !important;
+    }
+    .chatWindow {
+        height: auto !important;
+        background-color: #fff !important;
+        color: #111 !important;
+    }
+    .chatWindow * {
+        color: #111 !important;
+    }
+}
