@@ -191,11 +191,11 @@
     align-items: center;
 }
 
-input {
+.inputBox input {
     width: 100%;
     border: none;
     background-color: rgba(255, 255, 255, 0.05);
-    padding: 20px;
+    padding: 20px 92px 20px 20px;
     font-size: 0.8rem;
     border-radius: 14px;
     box-shadow: rgba(0, 0, 0, 0.05) 0 54px 55px,
@@ -205,8 +205,49 @@ input {
                 rgba(0, 0, 0, 0.05) 0 -3px 5px;
 }
 
-input:focus {
+.inputBox input:focus {
     outline: none;
+}
+
+#micBtn {
+    cursor: pointer;
+    height: 35px;
+    width: 35px;
+    font-size: 18px;
+    position: absolute;
+    right: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0;
+    color: #b4b4b4;
+}
+
+#micBtn:hover {
+    color: #fff;
+}
+
+#micBtn.recording {
+    color: #ef4444;
+    animation: pulseMic 1.1s infinite;
+}
+
+@keyframes pulseMic {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.voiceStatus {
+    font-size: 0.78rem;
+    color: #93c5fd;
+    margin-bottom: 0.4rem;
+}
+
+.voiceStatus.error {
+    color: #fca5a5;
 }
 
 #submit {

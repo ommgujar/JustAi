@@ -60,3 +60,27 @@ pre {
     border-radius: 10px;
     overflow-x: auto;
 }
+
+.speakBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.45rem 0 0;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #b4b4b4;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.speakBtn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.speakBtn.speaking {
+    border-color: #339cff;
+    color: #93c5fd;
+}

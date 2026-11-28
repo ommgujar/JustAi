@@ -1,7 +1,7 @@
 import "./ChatWindow.css";
 import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
-import { useContext, useState } from "react";
+import { useContext, useState, useRef } from "react";
 import { ScaleLoader } from "react-spinners";
 
 function ChatWindow() {
@@ -26,6 +26,11 @@ function ChatWindow() {
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [shareModal, setShareModal] = useState(null); // { url, copied }
   const [shareLoading, setShareLoading] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [transcribing, setTranscribing] = useState(false);
+  const [voiceError, setVoiceError] = useState("");
+  const mediaRecorderRef = useRef(null);
+  const audioChunksRef = useRef([]);
 
   // Abort the current request
   const handleStop = () => {
@@ -177,6 +182,68 @@ function ChatWindow() {
     setExportMenuOpen(false);
   };
 
+  const handleToggleRecording = async () => {
+    setVoiceError("");
+    if (recording && mediaRecorderRef.current) {
+      mediaRecorderRef.current.stop();
+      setRecording(false);
+      return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setVoiceError("Audio recording is not supported in this browser.");
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      audioChunksRef.current = [];
+
+      recorder.ondataavailable = (e) => {
+        if (e.data.size > 0) audioChunksRef.current.push(e.data);
+      };
+
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop());
+        const audioBlob = new Blob(audioChunksRef.current, { type: "audio/webm" });
+        if (audioBlob.size === 0) return;
+
+        setTranscribing(true);
+        try {
+          const formData = new FormData();
+          formData.append("audio", audioBlob, "recording.webm");
+
+          const res = await fetch("http://localhost:8080/api/voice/transcribe", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+            body: formData,
+          });
+          if (res.status === 401) {
+            logout();
+            return;
+          }
+          const data = await res.json();
+          if (!res.ok) {
+            setVoiceError(data.error || "Failed to transcribe audio.");
+          } else if (data.text) {
+            setPrompt((prev) => (prev.trim() ? `${prev.trim()} ${data.text}` : data.text));
+          }
+        } catch {
+          setVoiceError("Voice transcription failed. Is the backend running?");
+        } finally {
+          setTranscribing(false);
+        }
+      };
+
+      mediaRecorderRef.current = recorder;
+      recorder.start();
+      setRecording(true);
+    } catch {
+      setVoiceError("Microphone permission denied.");
+    }
+  };
+
   return (
     <div className="chatWindow">
       <div className="navbar">
@@ -288,6 +355,15 @@ function ChatWindow() {
 
       {/* Input area */}
       <div className="chatInput">
+        {(recording || transcribing || voiceError) && (
+          <div className={`voiceStatus ${voiceError ? "error" : ""}`}>
+            {recording
+              ? "Listening... click the mic icon to stop & transcribe"
+              : transcribing
+              ? "Transcribing voice..."
+              : voiceError}
+          </div>
+        )}
         <div className="inputBox">
           <input
             placeholder="Ask anything"
@@ -295,6 +371,16 @@ function ChatWindow() {
             onChange={(e) => setPrompt(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && getReply()}
           />
+          <button
+            type="button"
+            id="micBtn"
+            className={recording ? "recording" : ""}
+            onClick={handleToggleRecording}
+            disabled={transcribing}
+            title={recording ? "Stop recording" : "Voice input"}
+          >
+            <i className={`fa-solid ${recording ? "fa-microphone-lines" : "fa-microphone"}`}></i>
+          </button>
           {/* Submit button */}
           <div id="submit" onClick={getReply}>
             <i className="fa-solid fa-paper-plane"></i>

@@ -42,11 +42,13 @@ export const getChatResponse = async (message) => {
  * @param {string} filePath Absolute path to the audio file.
  * @returns {Promise<string>} The transcribed text.
  */
-export const transcribeAudio = async (filePath) => {
+export const transcribeAudio = async (filePath, originalName = "recording.webm") => {
     const fs = await import("fs");
     const FormData = await import("form-data");
     const form = new FormData.default();
-    form.append("file", fs.createReadStream(filePath));
+    form.append("file", fs.createReadStream(filePath), {
+        filename: originalName,
+    });
     form.append("model", "whisper-large-v3-turbo");
 
     const options = {
@@ -60,7 +62,10 @@ export const transcribeAudio = async (filePath) => {
     try {
         const resp = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", options);
         const data = await resp.json();
-        return data?.text;
+        if (!resp.ok || data.error) {
+            throw new Error(data?.error?.message || "Transcription failed");
+        }
+        return data?.text || "";
     } catch (err) {
         console.error("⚡ Transcribe error:", err);
         throw err;
