@@ -44,11 +44,9 @@ export const getChatResponse = async (message) => {
  */
 export const transcribeAudio = async (filePath, originalName = "recording.webm") => {
     const fs = await import("fs");
-    const FormData = await import("form-data");
-    const form = new FormData.default();
-    form.append("file", fs.createReadStream(filePath), {
-        filename: originalName,
-    });
+    const fileBuffer = await fs.promises.readFile(filePath);
+    const form = new FormData();
+    form.append("file", new Blob([fileBuffer], { type: "audio/webm" }), originalName);
     form.append("model", "whisper-large-v3-turbo");
 
     const options = {
