@@ -21,6 +21,7 @@ function Chat() {
     const [latestReply, setLatestReply] = useState(null);
     const [speakingId, setSpeakingId] = useState(null);
     const chatEndRef = useRef(null);
+    const utteranceRef = useRef(null);
 
     useEffect(() => {
         if (reply === null) {
@@ -60,19 +61,53 @@ function Chat() {
 
         if (speakingId === id) {
             window.speechSynthesis.cancel();
+            utteranceRef.current = null;
             setSpeakingId(null);
             return;
         }
 
+        const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
         window.speechSynthesis.cancel();
+
         const cleanText = stripMarkdownForSpeech(rawText);
         if (!cleanText) return;
 
-        const utterance = new SpeechSynthesisUtterance(cleanText);
-        utterance.onend = () => setSpeakingId(null);
-        utterance.onerror = () => setSpeakingId(null);
-        setSpeakingId(id);
-        window.speechSynthesis.speak(utterance);
+        const startSpeech = () => {
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = "en-US";
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                const preferred =
+                    voices.find((v) => v.localService && v.lang.startsWith("en")) ||
+                    voices.find((v) => v.lang.startsWith("en")) ||
+                    voices[0];
+                if (preferred) utterance.voice = preferred;
+            }
+
+            utterance.onend = () => {
+                utteranceRef.current = null;
+                setSpeakingId(null);
+            };
+            utterance.onerror = () => {
+                utteranceRef.current = null;
+                setSpeakingId(null);
+            };
+
+            utteranceRef.current = utterance;
+            setSpeakingId(id);
+            window.speechSynthesis.resume();
+            window.speechSynthesis.speak(utterance);
+        };
+
+        if (wasBusy) {
+            setTimeout(startSpeech, 80);
+        } else {
+            startSpeech();
+        }
     };
 
     return (
