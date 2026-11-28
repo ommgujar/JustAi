@@ -4,6 +4,7 @@ import { MyContext } from "./MyContext";
 import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
+import CodeBlock from "./CodeBlock.jsx";
 
 function Chat() {
     const {newChat, prevChats, reply} = useContext(MyContext);
@@ -51,7 +52,7 @@ function Chat() {
                                 {
                                     chat.role === "user"? 
                                     <p className="userMessage">{chat.content}</p> : 
-                                    <ReactMarkdown rehypePlugins={[rehypeHighlight]}>{chat.content}</ReactMarkdown>
+                                    <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={{ pre: CodeBlock }}>{chat.content}</ReactMarkdown>
                                 }
                             </div>
                         )
@@ -65,11 +66,11 @@ function Chat() {
                                 </div>
                             ) : latestReply === null ? (
                                 <div className="gptDiv" key={"non-typing"} >
-                                    <ReactMarkdown rehypePlugins={[rehypeHighlight]}>{prevChats[prevChats.length-1].content}</ReactMarkdown>
+                                    <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={{ pre: CodeBlock }}>{prevChats[prevChats.length-1].content}</ReactMarkdown>
                                 </div>
                             ) : (
                                 <div className="gptDiv" key={"typing"} >
-                                    <ReactMarkdown rehypePlugins={[rehypeHighlight]}>{latestReply}</ReactMarkdown>
+                                    <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={{ pre: CodeBlock }}>{latestReply}</ReactMarkdown>
                                 </div>
                             )
                         )

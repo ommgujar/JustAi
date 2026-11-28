@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
 import "./Chat.css";
+import CodeBlock from "./CodeBlock.jsx";
 
 function SharedChat({ shareId }) {
   const [data, setData] = useState(null);
@@ -54,7 +55,7 @@ function SharedChat({ shareId }) {
             {chat.role === "user" ? (
               <p className="userMessage">{chat.content}</p>
             ) : (
-              <ReactMarkdown rehypePlugins={[rehypeHighlight]}>{chat.content}</ReactMarkdown>
+              <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={{ pre: CodeBlock }}>{chat.content}</ReactMarkdown>
             )}
           </div>
         ))}
