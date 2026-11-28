@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import "./AuthPage.css";
+import { API_URL } from "./config.js";
 
-const API_BASE = "http://localhost:8080/api/auth";
+const API_BASE = `${API_URL}/api/auth`;
 
 function AuthPage({ onAuthSuccess }) {
   const [isSignup, setIsSignup] = useState(false);
@@ -108,7 +109,7 @@ function AuthPage({ onAuthSuccess }) {
         onAuthSuccess(data.accessToken, data.user);
       }
     } catch {
-      setError("Cannot connect to backend server (http://localhost:8080).");
+      setError("Cannot connect to backend server.");
     } finally {
       setLoading(false);
     }

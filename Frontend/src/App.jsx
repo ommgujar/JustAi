@@ -6,6 +6,7 @@ import SharedChat from "./SharedChat.jsx";
 import { MyContext } from "./MyContext.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { v1 as uuidv1 } from "uuid";
+import { API_URL } from "./config.js";
 
 function getShareIdFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -56,7 +57,7 @@ function App() {
 
   useEffect(() => {
     if (!token || shareId) return;
-    fetch("http://localhost:8080/api/auth/me", {
+    fetch(`${API_URL}/api/auth/me`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (res) => {

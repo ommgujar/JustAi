@@ -5,6 +5,7 @@ import { transcribeAudio, synthesizeSpeech } from "../utils/openai.js";
 import { authGuard } from "../utils/auth.js";
 
 const router = express.Router();
+fs.mkdirSync("tmp", { recursive: true });
 const upload = multer({ dest: "tmp/" }); // temporary uploads folder
 
 router.use(authGuard);

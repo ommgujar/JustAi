@@ -3,6 +3,7 @@ import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useRef } from "react";
 import { ScaleLoader } from "react-spinners";
+import { API_URL } from "./config.js";
 
 function ChatWindow() {
   const {
@@ -64,7 +65,7 @@ function ChatWindow() {
     };
 
     try {
-      const response = await fetch("http://localhost:8080/api/chat", options);
+      const response = await fetch(`${API_URL}/api/chat`, options);
       if (response.status === 401) {
         logout();
         return;
@@ -140,7 +141,7 @@ function ChatWindow() {
     if (shareLoading || !prevChats?.length) return;
     setShareLoading(true);
     try {
-      const res = await fetch(`http://localhost:8080/api/thread/${currThreadId}/share`, {
+      const res = await fetch(`${API_URL}/api/thread/${currThreadId}/share`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -167,7 +168,7 @@ function ChatWindow() {
 
   const handleRevokeShare = async () => {
     try {
-      await fetch(`http://localhost:8080/api/thread/${currThreadId}/share`, {
+      await fetch(`${API_URL}/api/thread/${currThreadId}/share`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -214,7 +215,7 @@ function ChatWindow() {
           const formData = new FormData();
           formData.append("audio", audioBlob, "recording.webm");
 
-          const res = await fetch("http://localhost:8080/api/voice/transcribe", {
+          const res = await fetch(`${API_URL}/api/voice/transcribe`, {
             method: "POST",
             headers: { Authorization: `Bearer ${token}` },
             body: formData,

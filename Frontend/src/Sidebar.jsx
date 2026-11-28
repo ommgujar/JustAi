@@ -2,6 +2,7 @@ import "./Sidebar.css";
 import { useContext, useEffect, useState } from "react";
 import { MyContext } from "./MyContext.jsx";
 import { v1 as uuidv1 } from "uuid";
+import { API_URL } from "./config.js";
 
 function Sidebar() {
     const {
@@ -23,7 +24,7 @@ function Sidebar() {
     const getAllThreads = async () => {
         if (!token) return;
         try {
-            const response = await fetch("http://localhost:8080/api/thread", {
+            const response = await fetch(`${API_URL}/api/thread`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             if (response.status === 401) {
@@ -68,7 +69,7 @@ function Sidebar() {
             if (!token) return;
             try {
                 const response = await fetch(
-                    `http://localhost:8080/api/thread?q=${encodeURIComponent(q)}`,
+                    `${API_URL}/api/thread?q=${encodeURIComponent(q)}`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
                 if (!response.ok) return;
@@ -109,7 +110,7 @@ function Sidebar() {
         setCurrThreadId(newThreadId);
 
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${newThreadId}`, {
+            const response = await fetch(`${API_URL}/api/thread/${newThreadId}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             if (response.status === 401) {
@@ -129,7 +130,7 @@ function Sidebar() {
 
     const deleteThread = async (threadId) => {
         try {
-            const response = await fetch(`http://localhost:8080/api/thread/${threadId}`, {
+            const response = await fetch(`${API_URL}/api/thread/${threadId}`, {
                 method: "DELETE",
                 headers: { Authorization: `Bearer ${token}` }
             });

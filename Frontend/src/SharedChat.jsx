@@ -4,6 +4,7 @@ import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
 import "./Chat.css";
 import CodeBlock from "./CodeBlock.jsx";
+import { API_URL } from "./config.js";
 
 function SharedChat({ shareId }) {
   const [data, setData] = useState(null);
@@ -11,7 +12,7 @@ function SharedChat({ shareId }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:8080/api/share/${encodeURIComponent(shareId)}`)
+    fetch(`${API_URL}/api/share/${encodeURIComponent(shareId)}`)
       .then(async (res) => {
         const json = await res.json();
         if (!res.ok) {

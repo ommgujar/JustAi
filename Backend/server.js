@@ -8,21 +8,34 @@ import authRoutes from "./routes/auth.js";
 import voiceRoutes from "./routes/voice.js";
 
 const app = express();
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
+
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean)
+  : null;
 
 // Middleware
 app.use(express.json());
-app.use(cors());
+app.use(
+  cors(
+    allowedOrigins && allowedOrigins.length > 0
+      ? { origin: allowedOrigins, credentials: true }
+      : undefined
+  )
+);
+
+// Health check for Render
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "ok",
+    db: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+  });
+});
 
 // API routing
-app.use("/api/auth", authRoutes);   // signup & login
+app.use("/api/auth", authRoutes);   // signup, login & Google OAuth
 app.use("/api/voice", voiceRoutes); // voice transcription & TTS
-app.use("/api", chatRoutes);        // existing chat endpoints
-
-app.listen(PORT, () => {
-  console.log(`🚀 server running on http://localhost:${PORT}`);
-  connectDB();
-});
+app.use("/api", chatRoutes);        // chat & thread endpoints
 
 const connectDB = async () => {
   try {
@@ -32,3 +45,8 @@ const connectDB = async () => {
     console.error("❌ Failed to connect with DB", err);
   }
 };
+
+app.listen(PORT, () => {
+  console.log(`🚀 server running on port ${PORT}`);
+  connectDB();
+});
