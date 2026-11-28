@@ -21,15 +21,29 @@ function buildHtmlPreviewDoc(code, lang) {
     return `<!doctype html><html><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fff;">${code}</body></html>`;
   }
   if (lang === "mermaid") {
-    const escaped = code.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const safeCode = JSON.stringify(code);
     return `<!doctype html>
 <html>
 <head>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 </head>
-<body style="margin:0;padding:16px;background:#ffffff;display:flex;justify-content:center;">
-  <div class="mermaid">${escaped}</div>
-  <script>mermaid.initialize({ startOnLoad: true, theme: 'default' });</script>
+<body style="margin:0;padding:16px;background:#ffffff;display:flex;justify-content:center;font-family:sans-serif;">
+  <div id="output" style="width:100%;display:flex;justify-content:center;"></div>
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'default', suppressErrorRendering: true });
+    (async () => {
+      try {
+        const { svg } = await mermaid.render('mermaid-graph', ${safeCode});
+        document.getElementById('output').innerHTML = svg;
+      } catch (err) {
+        document.getElementById('output').innerHTML =
+          '<div style="color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:12px;border-radius:8px;max-width:90%;font-size:13px;">' +
+          '<strong>Mermaid syntax error in generated diagram:</strong><pre style="white-space:pre-wrap;margin:6px 0 0;">' +
+          (err?.message || String(err)).replace(/</g, '&lt;') +
+          '</pre></div>';
+      }
+    })();
+  </script>
 </body>
 </html>`;
   }
