@@ -3,6 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import { MyContext } from "./MyContext.jsx";
 import { v1 as uuidv1 } from "uuid";
 import { API_URL } from "./config.js";
+import justaiLogo from "./assets/justai-logo.jpg";
 
 function Sidebar() {
     const {
@@ -154,7 +155,7 @@ function Sidebar() {
     return (
         <section className="sidebar">
             <button className="newChatBtn" onClick={createNewChat}>
-                <img src="src/assets/justai-logo.jpg" alt="JustAi logo" className="logo"></img>
+                <img src={justaiLogo} alt="JustAi logo" className="logo"></img>
                 <span><i className="fa-solid fa-pen-to-square"></i></span>
             </button>
 
